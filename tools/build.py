@@ -157,23 +157,24 @@ def switch(lang, paths=None):
     return ''.join(out)
 
 
-def footer(lang):
+def footer(lang, contact=True):
     u = UI[lang]
+    # contact=False (páginas do Diagnóstico): sem telefone nem LinkedIn, pois o fluxo é só pela web e por e-mail.
+    tel = '        <a href="tel:+393274341567">+39 327 4341567</a>\n' if contact else ''
+    lin = '        <a href="https://www.linkedin.com/in/luiz-antonio-machado-vial-876a73278/" target="_blank" rel="noopener noreferrer">LinkedIn</a>\n' if contact else ''
     return '''<footer>
   <div class="container">
     <div class="footer-inner">
       <div>&copy; 2026 <strong>V&amp;M</strong> &middot; VIAL Brasilis &middot; Luiz Antonio M. Vial &middot; %s &middot; Arsiero (VI), Italia</div>
       <div class="footer-links">
         <a href="mailto:vial@vialbrasilis.it">vial@vialbrasilis.it</a>
-        <a href="tel:+393274341567">+39 327 4341567</a>
-        <a href="mailto:machado.vial@pec.it" class="footer-pec">PEC: machado.vial@pec.it</a>
-        <a href="https://www.linkedin.com/in/luiz-antonio-machado-vial-876a73278/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="/privacy/">%s</a>
+%s        <a href="mailto:machado.vial@pec.it" class="footer-pec">PEC: machado.vial@pec.it</a>
+%s        <a href="/privacy/">%s</a>
         <a href="/cookie/">%s</a>
       </div>
     </div>
   </div>
-</footer>''' % (u['piva'], u['privacy'], u['cookie'])
+</footer>''' % (u['piva'], tel, lin, u['privacy'], u['cookie'])
 
 
 SCRIPT = '''<script>
@@ -302,7 +303,7 @@ def diag_page(lang):
     alt += '<link rel="alternate" hreflang="x-default" href="%s%s">\n' % (BASE, DIAG_PATH['it'])
     return BRASIL_TPL % dict(hl=HTMLLANG[lang], t=t, d=d, url=url, alt=alt, og=OGLOCALE[lang], base=BASE,
                              skip=UI[lang]['skip'], home=PATH[lang], sw=switch(lang, DIAG_PATH), body=body,
-                             footer=footer(lang))
+                             footer=footer(lang, contact=False))
 
 
 def write(rel, content):
